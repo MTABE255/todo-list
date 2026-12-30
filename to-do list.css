@@ -1,0 +1,84 @@
+body {
+    background-color: #F5F7FA;
+    color: #2D3748;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding-top: 50px; 
+    
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFFFFF;
+    color: #2D3748;
+    border-color: #E2E8F0;
+    border-radius: 12px;
+    border-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+}    
+#addTaskButton {
+    background-color: #5B6CFF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 24px;
+}
+#taskInput {
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 12px;
+}
+#taskList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#taskList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 6px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+#taskList li span {
+  flex: 1;              /* the stretchy spacer */
+  font-size: 18px;
+  color: #2d3748;
+}
+
+#taskList li input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+
+#taskList li button {
+  background: none;
+  border: none;
+  color: #a0aec0;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#taskList li button:hover {
+  color: #e53e3e;
+}
+
+#taskCountDown {
+  color: #718096;
+  font-size: 14px;
+  margin-top: 12px;
+}
+#taskList li input:checked + span { text-decoration: line-through; color: #a0aec0; }
+#taskList li input:checked + span + button { color: #a0aec0; cursor: not-allowed; }
+#taskInput:focus {
+  outline: none;
+  border-color: #5B6CFF;
+  box-shadow: 0 0 0 2px rgba(91, 108, 255, 0.2);
+}
