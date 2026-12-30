@@ -4,7 +4,13 @@ const taskList = document.getElementById('taskList');
 const taskCountDown = document.getElementById('taskCountDown');
 const addTask = () => {
     if (taskInput.value.trim() === '') return;
-    taskList.innerHTML += `<li> <input type="checkbox"> <span>${taskInput.value}</span> <button id="deleteTask">X</button></li>`;
+    const taskItem = document.createElement('li');
+    taskItem.innerHTML = `
+        <input type="checkbox">
+        <span>${taskInput.value}</span>
+        <button class="deleteTask">X</button>
+    `;
+    taskList.appendChild(taskItem);
     taskInput.value = '';
 }
 taskInput.addEventListener('keydown', (event) => {
@@ -20,7 +26,7 @@ const updateCount = () => {
   taskCountDown.textContent = `${total - done} of ${total} left`;
 };
 taskList.addEventListener('click', (event) => {
-  if (event.target.id === 'deleteTask') {
+  if (event.target.classList.contains('deleteTask')) {
     event.target.parentElement.remove();
     updateCount();
   }
