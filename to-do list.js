@@ -7,9 +7,10 @@ const addTask = () => {
     const taskItem = document.createElement('li');
     taskItem.innerHTML = `
         <input type="checkbox">
-        <span>${taskInput.value}</span>
+        <span></span>
         <button class="deleteTask">X</button>
     `;
+    taskItem.querySelector('span').textContent = taskInput.value;
     taskList.appendChild(taskItem);
     taskInput.value = '';
     updateCount();
