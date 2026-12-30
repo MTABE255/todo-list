@@ -10,6 +10,7 @@ const addTask = () => {
 taskInput.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
         addTask();
+        updateCount();
     }
 });
 addTaskButton.addEventListener('click', addTask);
