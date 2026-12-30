@@ -12,6 +12,7 @@ const addTask = () => {
     `;
     taskList.appendChild(taskItem);
     taskInput.value = '';
+    updateCount();
 }
 taskInput.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
@@ -20,6 +21,7 @@ taskInput.addEventListener('keydown', (event) => {
     }
 });
 addTaskButton.addEventListener('click', addTask);
+
 const updateCount = () => {
   const total = taskList.children.length;
   const done = taskList.querySelectorAll('input:checked').length;
